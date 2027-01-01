@@ -78,6 +78,7 @@ textarea{display:block;width:100%;margin:8px 0;font:14px/1.4 monospace;padding:1
 section>details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}[hidden]{display:none!important}
 #nsf{margin:26px 0 10px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}#nsf b{color:var(--ink);font-size:17px}
 #adv{max-width:68ch;margin-top:20px;padding:16px 18px;border:1px solid var(--g2);border-radius:10px}#adv p{margin:0 0 10px}#adv p:last-child{margin:0}#adv .t{font-size:16px;color:var(--ink)}#adv a{font-weight:600;overflow-wrap:anywhere}
+#pw{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:10px 0 16px}#pw .by{display:inline-flex;align-items:center;gap:10px;font-size:18px}#pw b{font-weight:800}#pw .by img{border-radius:50%;background:#fff}#pw a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px;border-radius:24px;background:#fff;color:#11131c;font-weight:600;font-size:15px;text-decoration:none}#pw a:hover{text-decoration:underline}#pw a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #how{float:right;background:transparent;color:#fff;border-color:#fff;margin:0 0 8px 12px}
 #ob{width:min(620px,calc(100vw - 20px));max-height:calc(100dvh - 20px);border:0;border-radius:18px;padding:0;background:var(--bg);color:var(--ink);overflow:hidden auto;box-shadow:0 24px 70px #0009}
 #ob[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.12)}#ob::backdrop{background:#0a0f24c7;animation:fade .2s}
@@ -99,7 +100,7 @@ section>details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weigh
 @media(max-width:480px){.oa{min-height:292px;padding:14px 12px}.on{flex-wrap:wrap}.od{order:-1;flex:0 0 100%;margin-bottom:6px}#os{margin-right:auto}.tz .go img{margin-top:8px;width:24px;height:24px}.ob{padding:16px 16px 18px}.ob h2{font-size:22px}.ot{min-height:190px}}
 @media(prefers-reduced-motion:reduce){#ob,#ob *,#ob::backdrop{animation:none!important;transition:none!important}#ob .k1{background:var(--g2);color:var(--g2t);border:2px solid var(--g2)}}
 </style></head><body>
-<header><button id="how">Come funziona</button><h1>Calendario lineup Sorare</h1><p>Scegli le partite migliori e assegnale agli step, con quattro o più piani a confronto. Orari italiani.</p><div class="row" id="lg"></div></header>
+<header><button id="how">Come funziona</button><h1>Calendario lineup Sorare</h1><div id="pw"><span class="by"><span>powered by <b>Not So Fanta</b></span></span><a href="https://www.youtube.com/channel/UC00kFhB3yFNtaP7uImWPq_g?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#f00"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>Iscriviti al canale YouTube</a></div><p>Scegli le partite migliori e assegnale agli step, con quattro o più piani a confronto. Orari italiani.</p><div class="row" id="lg"></div></header>
 <section><h2>Le tue squadre</h2>
 <p class="mut">Tocca una squadra per cambiarla: il primo tocco la mette in wishlist (tratteggiata), il secondo in galleria (piena), il terzo la toglie. <span id="save" role="status"></span></p>
 <div class="row" id="chips"></div>
@@ -124,7 +125,7 @@ section>details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weigh
 <section id="tab"><h2>Classifica usata per i voti</h2><p class="mut"><span id="at"></span> In azzurro pieno le squadre in galleria, tratteggiate quelle in wishlist.</p><div class="scroll"></div></section>
 <footer class="mut"><p>Come nasce il voto: dai gol fatti e subiti a partita delle due squadre, più il fattore campo, si stimano i gol segnati e subiti. Più è alta la differenza, più è alto il voto. Non considera infortuni, turnover o punteggi Sorare dei giocatori.</p>
 <p id="src"></p>
-<p id="nsf"><b>Calendario lineup Sorare · Not So Fanta</b><br>Fai video, post o live su Sorare? Usa il calendario come e quanto vuoi, è gratis. Una citazione a Not So Fanta però aiuta tantissimo: grazie! 🧡💙</p>
+<p id="nsf"><b>Calendario lineup Sorare · <a href="https://www.youtube.com/channel/UC00kFhB3yFNtaP7uImWPq_g?sub_confirmation=1" target="_blank" rel="noopener">Not So Fanta</a></b><br>Fai video, post o live su Sorare? Usa il calendario come e quanto vuoi, è gratis. Una citazione a Not So Fanta però aiuta tantissimo: grazie! 🧡💙</p>
 <p><em>Progetto indipendente, non realizzato né approvato da Sorare. Not So Fanta è affiliato a Sorare come creator.</em></p>
 <aside id="adv" aria-label="Pubblicità"><p><b>#adv</b></p>
 <p class="t">Non giochi ancora a Sorare? Iscriviti dal link Not So Fanta:<br><a href="https://sorare.pxf.io/c/7460013/878695/12209" target="_blank" rel="sponsored noopener">https://sorare.pxf.io/c/7460013/878695/12209</a></p>
