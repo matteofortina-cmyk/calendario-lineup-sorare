@@ -54,6 +54,13 @@ def scarica(codice, stagione, token):
 def converti(partite, nomi, prima):
     """Dal formato API a {"r": {CASA-TRASFERTA: [gol, gol]}, "orari": {CASA-TRASFERTA: [data, ora italiana]}}."""
     r, orari, vecchi = {}, {}, prima.get("orari", {})
+    # giornata con tutte le partite alla stessa ora: è un orario provvisorio, non ancora scelto dalle TV.
+    # L'ultima giornata fa eccezione, perché lì la contemporaneità è vera.
+    istanti = {}
+    for m in partite:
+        istanti.setdefault(m["matchday"], []).append(m["utcDate"])
+    ultima = max(istanti)
+    provvisorie = {g for g, d in istanti.items() if g != ultima and len(d) > 2 and len(set(d)) == 1}
     for m in partite:
         k = f"{sigla(m['homeTeam'], nomi)}-{sigla(m['awayTeam'], nomi)}"
         stato = m["status"]
@@ -64,6 +71,8 @@ def converti(partite, nomi, prima):
         giorno, ora = quando.strftime("%Y-%m-%d"), quando.strftime("%H:%M")
         if stato in ("POSTPONED", "SUSPENDED", "CANCELLED"):
             orari[k] = [giorno, ""]  # rinviata: ora da definire
+        elif m["matchday"] in provvisorie and k not in r:
+            orari[k] = [giorno, ""]
         elif stato == "SCHEDULED":  # orario non ancora ufficiale: teniamo quello confermato che avevamo
             orari[k] = vecchi[k] if vecchi.get(k, ["", ""])[1] else [m["utcDate"][:10], ""]
         else:

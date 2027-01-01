@@ -330,6 +330,6 @@ if(!window.claude)(async()=>{
  const get=async u=>{try{const r=await fetch(u,{cache:'no-store'});return r.ok?await r.json():null}catch{return null}};
  const d=await get('https://raw.githubusercontent.com/matteofortina-cmyk/calendario-lineup-sorare/main/site/data/partite.json')||(location.protocol.startsWith('http')?await get('data/partite.json'):null);
  if(!d?.leghe){$('save').textContent='Dati aggiornati non raggiungibili: uso quelli salvati nella pagina.';return}
- for(const l in LG){const k=d.correzioni?.[l],x=d.leghe[l];if(x)put(l,'dati',k?{...x,orari:{...x.orari,...k}}:x)}
+ for(const l in LG){const k=d.correzioni?.[l],x=d.leghe[l];if(x){LG[l].src='Fonti: risultati e orari <a href="https://www.football-data.org">football-data.org</a>, calendario di partenza <a href="https://github.com/openfootball/football.json">openfootball</a>, loghi <a href="https://github.com/luukhopman/football-logos">football-logos</a>.';put(l,'dati',k?{...x,orari:{...x.orari,...k}}:x)}}
  draw()})();
 }</script></body></html>
