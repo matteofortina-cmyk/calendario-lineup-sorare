@@ -74,6 +74,7 @@ img{vertical-align:middle;object-fit:contain}.name img,.l img{margin-right:7px}#
 .btn{font-weight:600;font-size:15px;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:6px;cursor:pointer}#if{position:absolute;opacity:0;width:1px;height:1px}#if:focus-visible+*{outline:3px solid var(--g2)}
 textarea{display:block;width:100%;margin:8px 0;font:14px/1.4 monospace;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 section>details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}[hidden]{display:none!important}
+#nsf{margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:15px}#nsf b{color:var(--ink);font-size:17px}
 </style></head><body>
 <header><h1>Calendario lineup Sorare</h1><p>Scegli le partite migliori e assegnale agli step, con quattro o più piani a confronto. Orari italiani.</p><div class="row" id="lg"></div></header>
 <section><h2>Le tue squadre</h2>
@@ -99,7 +100,8 @@ section>details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weigh
 <details><summary>Importa incollando il testo</summary><textarea id="it" rows="6" aria-label="Testo JSON da importare"></textarea><button id="ib">Importa questo testo</button></details><p id="im" role="status"></p></section>
 <section id="tab"><h2>Classifica usata per i voti</h2><p class="mut"><span id="at"></span> In azzurro pieno le squadre in galleria, tratteggiate quelle in wishlist.</p><div class="scroll"></div></section>
 <footer class="mut"><p>Come nasce il voto: dai gol fatti e subiti a partita delle due squadre, più il fattore campo, si stimano i gol segnati e subiti. Più è alta la differenza, più è alto il voto. Non considera infortuni, turnover o punteggi Sorare dei giocatori.</p>
-<p id="src"></p></footer>
+<p id="src"></p>
+<p id="nsf"><b>Calendario lineup Sorare · Not So Fanta</b><br>Strumento libero e gratuito. Se lo usi per un video, un post o una live fai pure, e se citi Not So Fanta ti diciamo un grazie gigante 💙</p></footer>
 <dialog id="dlg" aria-labelledby="dl"><button id="dx" aria-label="Chiudi">×</button><div id="dc"></div></dialog>
 <script>{
 // t: nome (giocate, gol e punti si calcolano da res). res: casa, trasferta, gol casa, gol trasferta, in ordine di giornata. fix: giornata, data, ora italiana ('' = da definire), casa, trasferta
