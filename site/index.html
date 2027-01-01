@@ -78,8 +78,28 @@ textarea{display:block;width:100%;margin:8px 0;font:14px/1.4 monospace;padding:1
 section>details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}[hidden]{display:none!important}
 #nsf{margin:26px 0 10px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}#nsf b{color:var(--ink);font-size:17px}
 #adv{max-width:68ch;margin-top:20px;padding:16px 18px;border:1px solid var(--g2);border-radius:10px}#adv p{margin:0 0 10px}#adv p:last-child{margin:0}#adv .t{font-size:16px;color:var(--ink)}#adv a{font-weight:600;overflow-wrap:anywhere}
+#how{float:right;background:transparent;color:#fff;border-color:#fff;margin:0 0 8px 12px}
+#ob{width:min(620px,calc(100vw - 20px));max-height:calc(100dvh - 20px);border:0;border-radius:18px;padding:0;background:var(--bg);color:var(--ink);overflow:hidden auto;box-shadow:0 24px 70px #0009}
+#ob[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.12)}#ob::backdrop{background:#0a0f24c7;animation:fade .2s}
+.oa{background:var(--top);min-height:250px;padding:24px 20px;display:grid;place-items:center;overflow:hidden}
+.oc{background:var(--bg);color:var(--ink);border-radius:12px;padding:14px;width:min(100%,440px);box-shadow:0 10px 30px #0004;animation:up .45s both}
+.ob{padding:20px 24px 22px}.ob h2{font-size:26px;margin:0 0 8px;text-wrap:balance}.ob p{margin:0 0 10px;max-width:none}.ob .mut{margin:0}
+.ot{min-height:132px}.on{display:flex;align-items:center;gap:8px;margin-top:14px}.od{display:flex;gap:7px;flex:1;justify-content:center}
+.od i{width:9px;height:9px;border-radius:9px;background:var(--line);transition:.25s}.od i.x{width:26px;background:var(--g2)}
+#on{background:var(--g2);color:var(--g2t);border-color:var(--g2)}#os{border-color:transparent;color:var(--mut)}
+.pz{display:flex;flex-wrap:wrap;gap:8px}.pz+.pz{margin-top:12px}.pz span{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:15px;padding:8px 12px;border:1px solid var(--line);border-radius:6px}.pz .s2{background:var(--g2);color:var(--g2t);border-color:var(--g2)}.pz .s1{border:2px dashed var(--g2);padding:7px 11px}
+.pz .k1{animation:k1 4s infinite}@keyframes k1{0%,18%{background:transparent;color:inherit;border:1px solid var(--line)}24%,48%{background:transparent;color:inherit;border:2px dashed var(--g2)}55%,100%{background:var(--g2);color:var(--g2t);border:2px solid var(--g2)}}
+.gz{display:grid;grid-template-columns:minmax(92px,1.3fr) repeat(3,1fr);gap:4px;align-items:center;font-size:14px;text-align:center}.gz>b{text-align:left;display:flex;gap:6px;align-items:center}.gz .c{animation:up .4s both}
+.lz{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--mut)}.lz i{flex:1;height:10px;border-radius:3px}
+.bz{display:grid;grid-template-columns:96px 1fr 48px;gap:10px;align-items:center;margin-top:12px;font-size:15px}.bz i{display:block;height:14px;border-radius:3px;background:var(--g2);transform-origin:left;animation:gr .8s .25s both}@keyframes gr{from{transform:scaleX(0)}}
+.rz{display:grid;grid-template-columns:1fr 40px auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0;font-size:15px}.rz .c{text-align:center;font-weight:800}.rz:last-child{padding-bottom:0}.rz small{display:block;color:var(--mut);font-size:13px}
+.mz{display:flex;gap:5px}.mz b{min-width:38px;text-align:center;border:2px solid var(--p);color:var(--p);border-radius:20px;padding:3px 6px;font-size:14px}.mz .o{background:var(--p);color:var(--pt);animation:tk .35s .5s both}@keyframes tk{from{transform:scale(.6);opacity:.3}}
+.tz{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;gap:4px;align-items:center;text-align:center}.tz div{border:1px solid var(--line);border-radius:10px;padding:12px 4px;animation:up .45s both}.tz small{display:block;color:var(--mut);font-size:13px}.tz strong{display:block;font-size:19px}.tz img{margin-top:8px}.tz>b{color:var(--g2);font-size:20px;animation:fade .4s both}.tz .go{background:var(--g2);color:var(--g2t);border-color:var(--g2)}.tz .go small{color:inherit}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:480px){.oa{min-height:292px;padding:14px 12px}.on{flex-wrap:wrap}.od{order:-1;flex:0 0 100%;margin-bottom:6px}#os{margin-right:auto}.tz .go img{margin-top:8px;width:24px;height:24px}.ob{padding:16px 16px 18px}.ob h2{font-size:22px}.ot{min-height:190px}}
+@media(prefers-reduced-motion:reduce){#ob,#ob *,#ob::backdrop{animation:none!important;transition:none!important}#ob .k1{background:var(--g2);color:var(--g2t);border:2px solid var(--g2)}}
 </style></head><body>
-<header><h1>Calendario lineup Sorare</h1><p>Scegli le partite migliori e assegnale agli step, con quattro o più piani a confronto. Orari italiani.</p><div class="row" id="lg"></div></header>
+<header><button id="how">Come funziona</button><h1>Calendario lineup Sorare</h1><p>Scegli le partite migliori e assegnale agli step, con quattro o più piani a confronto. Orari italiani.</p><div class="row" id="lg"></div></header>
 <section><h2>Le tue squadre</h2>
 <p class="mut">Tocca una squadra per cambiarla: il primo tocco la mette in wishlist (tratteggiata), il secondo in galleria (piena), il terzo la toglie. <span id="save" role="status"></span></p>
 <div class="row" id="chips"></div>
@@ -110,6 +130,7 @@ section>details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weigh
 <p class="t">Non giochi ancora a Sorare? Iscriviti dal link Not So Fanta:<br><a href="https://sorare.pxf.io/c/7460013/878695/12209" target="_blank" rel="sponsored noopener">https://sorare.pxf.io/c/7460013/878695/12209</a></p>
 <p class="t">Tramite il link puoi ottenere <b>50 euro di bonus</b> per cominciare a giocare!</p>
 <p>(<b>ADV</b> - il link è affiliato, se ti registri dal link e in seguito acquisti carte, ricevo una commissione senza costi aggiuntivi per te...è un modo per sostenere il progetto Not So Fanta)</p></aside></footer>
+<dialog id="ob" aria-labelledby="oh"><div class="oa" id="oa" aria-hidden="true"></div><div class="ob"><div class="ot" id="ot" aria-live="polite"></div><div class="on"><button id="os">Salta</button><span class="od" id="od" aria-hidden="true"></span><button id="op">Indietro</button><button id="on">Avanti</button></div></div></dialog>
 <dialog id="dlg" aria-labelledby="dl"><button id="dx" aria-label="Chiudi">×</button><div id="dc"></div></dialog>
 <script>{
 // t: nome (giocate, gol e punti si calcolano da res). res: casa, trasferta, gol casa, gol trasferta, in ordine di giornata. fix: giornata, data, ora italiana ('' = da definire), casa, trasferta
@@ -327,6 +348,27 @@ go(lg);
 (async()=>{const db=await window.claude?.use?.('db');if(!db){store='no';say('Le scelte restano solo su questo dispositivo.');return}
  for(const l in LG)for(const k of KIND){const n=LG[l].pre+k;refs[n]=db.doc('settings/'+n);
  refs[n].onSnapshot(s=>{if(busy[n])return;if(s.exists){put(l,k,s.data());draw()}if(!s.metadata?.fromCache)ready[n]=true;if(Object.keys(ready).length===KIND.length*Object.keys(LG).length)store='ok'},()=>say('Salvataggio non disponibile.'))}})().catch(()=>say('Salvataggio non disponibile.'));
+// guida del primo accesso, riapribile con "Come funziona"
+{const im=(k,n=22)=>`<img src="logos/${k}.png" alt="" width="${n}" height="${n}">`,cell=(v,o,d)=>`<span class="c ${cls(v)}" style="animation-delay:${d}ms"><b>${it(v)}</b>${o}</span>`;
+const row=(k,n,g,v,a)=>`<div class="rz"><span>${n}<small>${g}</small></span><span class="c ${cls(v)}">${it(v)}</span><span class="mz">${a}</span></div>`;
+const T=[
+['Benvenuto nel Calendario lineup Sorare','Scegli un campionato e tocca le squadre di cui hai le carte. <b>Un tocco</b> le mette in wishlist, <b>due tocchi</b> in galleria, il terzo le toglie.','Le tue scelte restano salvate in questo browser.',
+`<div class="oc"><div class="pz"><span class="s2">Premier League</span><span>Bundesliga</span><span>Ligue 1</span></div><div class="pz"><span class="s2">${im('BHA')}Brighton</span><span class="k1">${im('BRE')}Brentford</span><span>${im('CHE')}Chelsea</span><span>${im('FUL')}Fulham</span></div></div>`],
+['Analizza il calendario','Ogni partita ha un <b>voto da 1 a 10</b>: più è alto, più il matchup è favorevole. Nasce dai gol fatti e subiti dalle due squadre e dal fattore campo.','Tocca un voto per aprire la partita, con probabilità e forma.',
+`<div class="oc"><div class="gz"><span></span><span>G1</span><span>G2</span><span>G3</span><b>${im('BHA')}Brighton</b>${cell(8.9,'MUN (C)',80)}${cell(7.1,'BOU (C)',160)}${cell(4.6,'BRE (T)',240)}<b>${im('BRE')}Brentford</b>${cell(8.2,'CRY (C)',320)}${cell(2.9,'ARS (T)',400)}${cell(6.4,'BHA (C)',480)}</div><div class="lz">Difficile<i class="v0"></i><i class="v1"></i><i class="v2"></i><i class="v3"></i><i class="v4"></i>Favorevole</div></div>`],
+['Prova nuove squadre','Vuoi ampliare la collezione? Metti le candidate in <b>wishlist</b>, con il bordo tratteggiato, e premi <b>Calcola</b>: vedi quanto migliorerebbero le tue lineup.','Il confronto usa le tue 4 lineup migliori di ogni giornata.',
+`<div class="oc"><div class="pz"><span class="s2">${im('BHA')}Brighton</span><span class="s1">${im('ARS')}Arsenal</span><span class="s1">${im('LEE')}Leeds</span></div><div class="bz"><b>Arsenal</b><span><i style="width:100%"></i></span><b>+9,4</b></div><div class="bz"><b>Leeds</b><span><i style="width:62%"></i></span><b>+5,8</b></div></div>`],
+['Crea i tuoi piani','Scegli uno step, poi tocca la lettera di un piano accanto alla partita in cui vuoi giocarlo. Puoi confrontare <b>da 4 a 7 piani</b>.','Se due step si accavallano o ne manca uno, il piano ti avvisa.',
+`<div class="oc"><div class="pz" style="margin-bottom:10px"><span>Step 1</span><span class="s2">Step 2</span><span>Step 3</span></div>${row('BHA','<b>Brighton</b> - Man United','sab 13:30',8.9,'<b class="A o">A 2</b><b class="B">B</b><b class="C">C</b>')}${row('BRE','<b>Brentford</b> - Crystal Palace','sab 16:00',8.2,'<b class="A o">A 2</b><b class="B o">B 2</b><b class="C">C</b>')}</div>`],
+['Punta una gameweek e ragiona a ritroso','Hai uno step importante da giocarti? Scegli la giornata con gli incroci migliori: <b>il piano si costruisce all\'indietro</b>, fino allo step di partenza.','Lo trovi in "Parti dall\'obiettivo", e poi lo modifichi come vuoi.',
+`<div class="oc"><div class="tz"><div style="animation-delay:.9s"><small>G1</small><strong>Step 3</strong>${im('BRE',30)}</div><b style="animation-delay:.75s">←</b><div style="animation-delay:.5s"><small>G2</small><strong>Step 4</strong>${im('BHA',30)}</div><b style="animation-delay:.35s">←</b><div class="go"><small>🎯 G3</small><strong>Step 5</strong>${im('BHA',30)} ${im('BRE',30)}</div></div></div>`]];
+let n=0;const d=$('ob'),seen=()=>{try{localStorage.setItem('sorare-guida','1')}catch{}};
+const pg=i=>{n=i;const[t,a,b,v]=T[n];$('oa').innerHTML=v;$('ot').innerHTML=`<h2 id="oh">${t}</h2><p>${a}</p><p class="mut">${b}</p>`;$('od').innerHTML=T.map((_,j)=>`<i class="${j===n?'x':''}"></i>`).join('');$('op').hidden=!n;$('os').hidden=n===T.length-1;$('on').textContent=n===T.length-1?'Inizia':'Avanti'};
+const open=()=>{seen();pg(0);d.showModal();$('on').focus()};
+$('on').onclick=()=>n<T.length-1?pg(n+1):d.close();$('op').onclick=()=>{pg(n-1);$('on').focus()};$('os').onclick=()=>d.close();$('how').onclick=open;
+d.onkeydown=e=>{if(e.key==='ArrowRight'&&n<T.length-1)pg(n+1);if(e.key==='ArrowLeft'&&n)pg(n-1)};
+let old=true;try{old=!!localStorage.getItem('sorare-guida')||Object.keys(LG).some(l=>localStorage.getItem('sorare-'+LG[l].pre+'squadre'))}catch{}
+if(window.GUIDA||!window.claude&&!old)open()}
 // fuori da Claude: risultati e orari dal repository GitHub (sempre aggiornati senza ripubblicare), altrimenti la copia pubblicata con il sito
 if(!window.claude)(async()=>{
  const get=async u=>{try{const r=await fetch(u,{cache:'no-store'});return r.ok?await r.json():null}catch{return null}};
