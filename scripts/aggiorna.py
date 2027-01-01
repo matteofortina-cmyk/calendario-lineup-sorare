@@ -43,12 +43,14 @@ def scarica(codice, stagione, token):
             with urllib.request.urlopen(req, timeout=40) as r:
                 return json.load(r)["matches"]
         except urllib.error.HTTPError as e:
-            if e.code != 429 and e.code < 500 or prova == 2:
-                raise
+            # 400, 429 e 5xx a volte sono passeggeri: si riprova; 401, 403 e 404 no
+            if e.code in (401, 403, 404) or prova == 2:
+                raise ValueError(f"HTTP {e.code} {e.read(300).decode('utf-8', 'replace')}") from None
+            print(f"{codice}: HTTP {e.code} {e.read(300).decode('utf-8', 'replace')}, riprovo")
         except (urllib.error.URLError, TimeoutError):
             if prova == 2:
                 raise
-        time.sleep(65)  # il piano gratuito ammette 10 chiamate al minuto
+        time.sleep(30 * (prova + 1))
 
 
 def converti(partite, nomi, prima):
@@ -112,7 +114,8 @@ def main():
         print(f"::warning::La pagina contiene la stagione {dati['stagione']}: va preparata quella nuova.")
         return 0
     righe, errori = [], []
-    for lega, (codice, nomi) in LEGHE.items():
+    for i, (lega, (codice, nomi)) in enumerate(LEGHE.items()):
+        time.sleep(7 if i else 0)  # sotto le 10 chiamate al minuto
         prima = dati["leghe"].get(lega, {})
         try:
             dopo = converti(scarica(codice, stagione, token), nomi, prima)
