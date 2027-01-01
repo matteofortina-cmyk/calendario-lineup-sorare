@@ -3,8 +3,3 @@
   command = ""
   # Pubblica solo se cambia la pagina: i commit che toccano solo site/data vengono saltati (0 crediti).
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)site/data'"
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
